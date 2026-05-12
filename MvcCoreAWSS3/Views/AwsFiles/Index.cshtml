@@ -1,0 +1,36 @@
+﻿@model List<string>
+
+@{
+    string bucketUrl = configuration.GetValue<string>("AWS:BucketUrl");
+}
+
+<h1>AWS Files S3</h1>
+
+<p>
+    <a asp-controller="AwsFiles"
+       asp-action="UploadFile">
+        Upload File
+    </a>
+</p>
+
+<h2 style="color:red">@ViewData["MENSAJE"]</h2>
+
+@if (Model != null)
+{
+    @foreach (string fileName in Model)
+    {
+        <div class="card" style="width: 18rem;">
+            <img src="@bucketUrl@fileName" class="card-img-top" alt="...">
+            <div class="card-body">
+                <h5 class="card-title">@fileName</h5>
+                <a asp-controller="AwsFiles"
+                   asp-action="DeleteFile"
+                   asp-route-filename="@fileName"
+                    class="btn btn-delete">Delete</a>
+                <a asp-controller="AwsFiles" asp-action="PrivateFile" asp-route-filename="@fileName" class="btn btn-warning">
+                    Private file
+                </a>
+            </div>
+        </div>
+    }
+}
